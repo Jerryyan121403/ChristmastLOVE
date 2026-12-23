@@ -1,0 +1,1120 @@
+        :root {
+            --red: #a72d42;
+            --deep: #701d31;
+            --pink: #f8e9eb;
+            --paper: #fffaf6;
+            --ink: #51232c;
+            --rose: #d77c8d;
+            --gold: #d9b77c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #a7475d 0%,
+                    transparent 45%
+                ),
+                linear-gradient(
+                    145deg,
+                    #3c1423,
+                    #701d31 55%,
+                    #3c1423
+                );
+
+            color: var(--paper);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* =========================
+           SCREEN SYSTEM
+        ========================= */
+
+        .screen {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* =========================
+           FALLING SNOW
+        ========================= */
+
+        #snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: white;
+            opacity: 0.75;
+            animation: snowfall linear infinite;
+            text-shadow: 0 0 8px white;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(110vh) translateX(35px);
+            }
+        }
+
+        /* =========================
+           WELCOME SCREEN
+        ========================= */
+
+        #welcome {
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .welcome-card {
+            width: min(100%, 550px);
+            padding: 35px 25px;
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+
+            background: rgba(255, 250, 246, 0.09);
+            backdrop-filter: blur(14px);
+
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+        }
+
+        .welcome-label {
+            color: #f5d8dd;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 14px;
+        }
+
+        .welcome-title {
+            font-family: "Great Vibes", cursive;
+            font-size: clamp(45px, 9vw, 72px);
+            font-weight: 400;
+            line-height: 1.15;
+            color: #fff4f4;
+
+            text-shadow: 0 5px 25px rgba(255, 190, 205, 0.3);
+        }
+
+        .welcome-subtitle {
+            color: #f4dce0;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 10px auto 15px;
+            max-width: 330px;
+        }
+
+        /* =========================
+           WELCOME BOUQUET
+        ========================= */
+
+        .bouquet-button {
+            position: relative;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: min(100%, 360px);
+            min-height: 280px;
+
+            margin: 10px auto;
+            padding: 15px;
+
+            border: none;
+            background: transparent;
+
+            cursor: pointer;
+            isolation: isolate;
+
+            animation: bouquetFloat 3.5s ease-in-out infinite;
+
+            transition:
+                transform 0.55s cubic-bezier(.2, .8, .2, 1),
+                filter 0.5s ease;
+        }
+
+        .bouquet {
+            position: relative;
+            z-index: 2;
+
+            display: block;
+
+            width: min(310px, 76vw);
+            max-height: 300px;
+
+            object-fit: contain;
+
+            filter: drop-shadow(
+                0 18px 20px rgba(0, 0, 0, 0.25)
+            );
+
+            transform-origin: center 75%;
+
+            transition:
+                transform 0.6s cubic-bezier(.2, .8, .2, 1),
+                filter 0.5s ease;
+        }
+
+        @keyframes bouquetFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-1deg);
+            }
+
+            50% {
+                transform: translateY(-13px) rotate(1deg);
+            }
+        }
+
+        .bouquet-button:hover {
+            animation: none;
+
+            transform: translateY(-14px) rotate(-3deg) scale(1.08);
+
+            filter: drop-shadow(
+                0 20px 25px rgba(255, 140, 170, 0.2)
+            );
+        }
+
+        .bouquet-button:hover .bouquet {
+            animation: flowerSway 1.8s ease-in-out infinite;
+
+            filter:
+                drop-shadow(0 20px 24px rgba(0, 0, 0, 0.28))
+                drop-shadow(0 0 18px rgba(255, 182, 193, 0.45));
+        }
+
+        @keyframes flowerSway {
+            0%, 100% {
+                transform: rotate(-3deg) scale(1.03);
+            }
+
+            25% {
+                transform: rotate(3deg) scale(1.06);
+            }
+
+            50% {
+                transform: rotate(-2deg) scale(1.08);
+            }
+
+            75% {
+                transform: rotate(2deg) scale(1.04);
+            }
+        }
+
+        .bouquet-glow {
+            position: absolute;
+            z-index: 0;
+
+            width: 230px;
+            height: 230px;
+
+            border-radius: 50%;
+
+            background: radial-gradient(
+                circle,
+                rgba(255, 170, 190, 0.35),
+                rgba(255, 170, 190, 0) 70%
+            );
+
+            opacity: 0.6;
+
+            transition:
+                transform 0.6s ease,
+                opacity 0.6s ease;
+        }
+
+        .bouquet-button:hover .bouquet-glow {
+            opacity: 1;
+            transform: scale(1.5);
+            animation: glowPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.65;
+                transform: scale(1.35);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.6);
+            }
+        }
+
+        .bouquet-sparkle {
+            position: absolute;
+            z-index: 3;
+
+            color: #ffe5b4;
+            font-size: 23px;
+
+            opacity: 0;
+            pointer-events: none;
+
+            transition: opacity 0.4s ease;
+        }
+
+        .sparkle-one {
+            top: 12%;
+            left: 12%;
+        }
+
+        .sparkle-two {
+            top: 20%;
+            right: 10%;
+            animation-delay: 0.3s !important;
+        }
+
+        .sparkle-three {
+            bottom: 20%;
+            left: 8%;
+            animation-delay: 0.6s !important;
+        }
+
+        .sparkle-four {
+            bottom: 15%;
+            right: 12%;
+            animation-delay: 0.9s !important;
+        }
+
+        .bouquet-button:hover .bouquet-sparkle {
+            opacity: 1;
+            animation: sparkleFloat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(25deg) scale(1.3);
+            }
+        }
+
+        .bouquet-button:active {
+            transform: scale(0.94);
+        }
+
+        .tap-hint {
+            color: #f8dce2;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-top: 5px;
+
+            animation: hintPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes hintPulse {
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .welcome-footer {
+            margin-top: 25px;
+
+            color: #e9c4cb;
+
+            font-family: "Great Vibes", cursive;
+            font-size: 23px;
+        }
+
+        /* =========================
+           LOCK SCREEN
+        ========================= */
+
+        #lock {
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .lock-card {
+            width: min(100%, 390px);
+            padding: 35px 25px;
+
+            border-radius: 25px;
+
+            background: var(--paper);
+            color: var(--ink);
+
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        .lock-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .lock-title {
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .lock-subtitle {
+            color: #95636c;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .code-display {
+            display: flex;
+            justify-content: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .code-dot {
+            width: 13px;
+            height: 13px;
+
+            border: 2px solid var(--rose);
+            border-radius: 50%;
+
+            transition: background 0.2s ease;
+        }
+
+        .code-dot.filled {
+            background: var(--red);
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 12px;
+
+            max-width: 260px;
+            margin: auto;
+        }
+
+        .key {
+            height: 55px;
+
+            border: 1px solid #f0d6da;
+            border-radius: 15px;
+
+            background: #fff0f2;
+            color: var(--deep);
+
+            font-size: 18px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        .key:hover {
+            background: var(--red);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .key:active {
+            transform: scale(0.94);
+        }
+
+        .key.clear {
+            font-size: 12px;
+        }
+
+        .lock-message {
+            min-height: 20px;
+            margin-top: 18px;
+
+            color: var(--red);
+            font-size: 12px;
+        }
+
+        .back-button {
+            margin-top: 15px;
+
+            border: none;
+            background: transparent;
+
+            color: #986a73;
+            font-size: 12px;
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           MAIN GIFT SCREEN
+        ========================= */
+
+        #gift {
+            flex-direction: column;
+            align-items: center;
+            padding: 45px 18px 60px;
+        }
+
+        .gift-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gift-heading .small-heading {
+            color: #f4cbd3;
+
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: 700;
+
+            margin-bottom: 10px;
+        }
+
+        .gift-heading h1 {
+            font-family: "Great Vibes", cursive;
+            font-size: clamp(48px, 9vw, 75px);
+
+            font-weight: 400;
+            color: #fff4f4;
+        }
+
+        /* =========================
+           ROMANTIC LETTER
+        ========================= */
+
+        .letter {
+            width: min(100%, 680px);
+
+            padding: clamp(25px, 5vw, 50px);
+
+            border-radius: 5px;
+
+            background:
+                linear-gradient(
+                    rgba(255, 250, 246, 0.96),
+                    rgba(255, 250, 246, 0.96)
+                ),
+                repeating-linear-gradient(
+                    transparent,
+                    transparent 29px,
+                    #eddde0 30px
+                );
+
+            color: var(--ink);
+
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+            position: relative;
+            transform: rotate(-1deg);
+        }
+
+        .letter::before {
+            content: "♡";
+
+            position: absolute;
+            top: 15px;
+            right: 20px;
+
+            color: #dba1aa;
+            font-size: 28px;
+        }
+
+        .letter-date {
+            color: #a76c77;
+
+            font-size: 12px;
+            text-align: right;
+
+            margin-bottom: 25px;
+        }
+
+        .letter h2 {
+            font-family: "Playfair Display", serif;
+            color: var(--red);
+
+            font-size: 25px;
+
+            margin-bottom: 20px;
+        }
+
+        .letter p {
+            font-size: 14px;
+            line-height: 2;
+
+            margin-bottom: 15px;
+        }
+
+        .letter-signature {
+            margin-top: 25px;
+
+            color: var(--red);
+
+            font-family: "Great Vibes", cursive;
+            font-size: 32px;
+        }
+
+        /* =========================
+           PHOTO GALLERY
+        ========================= */
+
+        .gallery-section {
+            width: min(100%, 950px);
+            margin-top: 65px;
+
+            text-align: center;
+        }
+
+        .gallery-heading {
+            font-family: "Great Vibes", cursive;
+            font-size: 48px;
+            font-weight: 400;
+
+            margin-bottom: 8px;
+        }
+
+        .gallery-subtitle {
+            color: #f0cbd2;
+
+            font-size: 12px;
+            letter-spacing: 2px;
+
+            margin-bottom: 30px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .photo-card {
+            padding: 10px 10px 15px;
+
+            background: var(--paper);
+            color: var(--ink);
+
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+
+            cursor: pointer;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .photo-card:nth-child(odd) {
+            transform: rotate(-2deg);
+        }
+
+        .photo-card:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-9px) rotate(0) scale(1.04);
+
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo-card img {
+            display: block;
+
+            width: 100%;
+            aspect-ratio: 1 / 1;
+
+            object-fit: cover;
+
+            background: #f2dce0;
+        }
+
+        .photo-card p {
+            font-family: "Great Vibes", cursive;
+            font-size: 22px;
+
+            margin-top: 10px;
+        }
+
+        /* =========================
+           SWEET VIDEO SECTION
+        ========================= */
+
+        .video-section {
+            width: min(100%, 850px);
+
+            margin: 75px auto 0;
+            padding: 30px 20px;
+
+            text-align: center;
+        }
+
+        .video-label {
+            color: #f4cbd3;
+
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+
+            margin-bottom: 12px;
+        }
+
+        .video-heading {
+            font-family: "Great Vibes", cursive;
+
+            font-size: clamp(38px, 8vw, 55px);
+            font-weight: 400;
+
+            color: #fff4f4;
+
+            margin-bottom: 10px;
+        }
+
+        .video-description {
+            color: #f0cbd2;
+
+            font-size: 13px;
+            line-height: 1.8;
+
+            margin-bottom: 30px;
+        }
+
+        .video-frame {
+            position: relative;
+
+            padding: 9px;
+
+            border: 1px solid rgba(255, 220, 225, 0.5);
+            border-radius: 22px;
+
+            background: linear-gradient(
+                135deg,
+                #d77c8d,
+                #701d31,
+                #d9b77c
+            );
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.3),
+                0 0 25px rgba(255, 180, 195, 0.15);
+
+            overflow: hidden;
+        }
+
+        .video-frame video {
+            display: block;
+
+            width: 100%;
+            max-height: 480px;
+
+            aspect-ratio: 16 / 9;
+
+            object-fit: contain;
+
+            background: #1b0710;
+
+            border-radius: 15px;
+        }
+
+        .video-decoration {
+            color: #ffe5b4;
+
+            font-size: 20px;
+            margin-top: 20px;
+
+            letter-spacing: 12px;
+        }
+
+        .video-message {
+            margin-top: 25px;
+
+            color: #ffe4e8;
+
+            font-family: "Great Vibes", cursive;
+            font-size: clamp(25px, 5vw, 35px);
+
+            line-height: 1.5;
+        }
+
+        .video-submessage {
+            margin-top: 10px;
+
+            color: #e9c4cb;
+
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           FINAL FLOWER SURPRISE
+        ========================= */
+
+        .flower-surprise {
+            display: none;
+
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            width: 100%;
+            margin: 45px auto 20px;
+            padding: 30px 15px;
+        }
+
+        .flower-surprise.show {
+            display: flex;
+
+            animation: surpriseReveal 1.2s ease forwards;
+        }
+
+        @keyframes surpriseReveal {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.85);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .flower-title {
+            font-family: "Great Vibes", cursive;
+
+            font-size: clamp(35px, 8vw, 52px);
+
+            color: #fff0f3;
+
+            margin-bottom: 10px;
+        }
+
+        .flower-subtitle {
+            color: #f4cbd3;
+
+            font-size: 13px;
+            line-height: 1.8;
+
+            max-width: 320px;
+
+            margin-bottom: 20px;
+        }
+
+        .flower-image-wrapper {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: min(100%, 340px);
+            min-height: 330px;
+        }
+
+        .flower-glow {
+            position: absolute;
+
+            width: 250px;
+            height: 250px;
+
+            border-radius: 50%;
+
+            background: radial-gradient(
+                circle,
+                rgba(255, 153, 190, 0.4),
+                transparent 70%
+            );
+
+            animation: flowerGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes flowerGlow {
+            0%, 100% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        .surprise-bouquet {
+            position: relative;
+            z-index: 2;
+
+            width: min(280px, 75vw);
+            max-height: 320px;
+
+            object-fit: contain;
+
+            filter: drop-shadow(
+                0 15px 20px rgba(0, 0, 0, 0.25)
+            );
+
+            animation:
+                bouquetAppear 1.5s ease forwards,
+                bouquetFloat 3s ease-in-out 1.5s infinite;
+        }
+
+        @keyframes bouquetAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.3) rotate(-15deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .flower-love-message {
+            font-family: "Great Vibes", cursive;
+
+            font-size: clamp(27px, 6vw, 38px);
+
+            color: #ffe4e8;
+
+            line-height: 1.5;
+
+            margin-top: 15px;
+        }
+
+        .flower-final-message {
+            color: #f0cbd2;
+
+            font-size: 12px;
+            line-height: 1.8;
+
+            margin-top: 12px;
+
+            max-width: 330px;
+        }
+
+        .floating-heart {
+            position: absolute;
+            z-index: 3;
+
+            color: #ffb6c9;
+            font-size: 22px;
+
+            pointer-events: none;
+
+            animation: heartRise 3s ease-in-out infinite;
+        }
+
+        @keyframes heartRise {
+            0% {
+                opacity: 0;
+                transform: translateY(35px) scale(0.5);
+            }
+
+            40% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-120px) scale(1.3);
+            }
+        }
+
+        /* =========================
+           ENDING
+        ========================= */
+
+        .ending-note {
+            margin-top: 50px;
+
+            text-align: center;
+
+            font-family: "Great Vibes", cursive;
+            font-size: 30px;
+
+            color: #ffe4e8;
+        }
+
+        .gift-footer {
+            margin-top: 35px;
+
+            color: #e6bbc4;
+
+            font-size: 11px;
+            letter-spacing: 2px;
+
+            text-align: center;
+        }
+
+        /* =========================
+           PHOTO LIGHTBOX
+        ========================= */
+
+        .lightbox {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+
+            z-index: 30;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(20, 5, 12, 0.92);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 85vh;
+
+            text-align: center;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 75vh;
+
+            object-fit: contain;
+
+            border: 8px solid white;
+            border-radius: 4px;
+        }
+
+        .lightbox-caption {
+            color: white;
+
+            font-family: "Great Vibes", cursive;
+            font-size: 30px;
+
+            margin-top: 12px;
+        }
+
+        .close-lightbox {
+            position: absolute;
+
+            top: 20px;
+            right: 25px;
+
+            border: none;
+            background: transparent;
+
+            color: white;
+            font-size: 35px;
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 650px) {
+
+            .welcome-card {
+                padding: 30px 15px;
+            }
+
+            .bouquet-button {
+                min-height: 240px;
+            }
+
+            .bouquet {
+                width: min(270px, 75vw);
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .photo-card p {
+                font-size: 19px;
+            }
+
+            .letter {
+                transform: none;
+            }
+
+            .video-section {
+                margin-top: 55px;
+                padding: 20px 10px;
+            }
+
+            .video-frame {
+                padding: 6px;
+                border-radius: 16px;
+            }
+
+            .video-frame video {
+                border-radius: 11px;
+            }
+
+            .flower-image-wrapper {
+                min-height: 290px;
+            }
+        }
+
+        @media (hover: none) {
+
+            .bouquet-button {
+                animation: bouquetFloat 3.5s ease-in-out infinite;
+            }
+
+            .bouquet-sparkle {
+                opacity: 0.8;
+                animation: sparkleFloat 2s ease-in-out infinite;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }

@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#701d31">
+    <meta name="description" content="A little Christmas surprise made with love.">
+
+    <title>A Christmas Gift For You ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- SNOW BACKGROUND -->
+
+    <div id="snow"></div>
+
+
+    <!-- =========================
+         WELCOME SCREEN
+    ========================= -->
+
+    <section id="welcome" class="screen active">
+
+        <div class="welcome-card">
+
+            <div class="welcome-label">
+                ✦ A LITTLE CHRISTMAS SURPRISE ✦
+            </div>
+
+            <h1 class="welcome-title">
+                Something for You
+            </h1>
+
+            <p class="welcome-subtitle">
+                I prepared a little something special.
+                Tap the flowers to open your surprise.
+            </p>
+
+            <button
+                class="bouquet-button"
+                id="openBouquet"
+                aria-label="Open your Christmas gift"
+            >
+
+                <span class="bouquet-glow"></span>
+
+                <span class="bouquet-sparkle sparkle-one">✦</span>
+                <span class="bouquet-sparkle sparkle-two">✧</span>
+                <span class="bouquet-sparkle sparkle-three">♡</span>
+                <span class="bouquet-sparkle sparkle-four">✦</span>
+
+                <img
+                    class="bouquet"
+                    src="flower-tulips-bouquet.png"
+                    alt="Beautiful pink tulip bouquet"
+                >
+
+            </button>
+
+            <div class="tap-hint">
+                ♡ TAP THE BOUQUET TO CONTINUE ♡
+            </div>
+
+            <div class="welcome-footer">
+                Made with a little extra love
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PASSCODE SCREEN
+    ========================= -->
+
+    <section id="lock" class="screen">
+
+        <div class="lock-card">
+
+            <div class="lock-icon">🔐</div>
+
+            <h2 class="lock-title">
+                A Little Secret
+            </h2>
+
+            <p class="lock-subtitle">
+                Enter the special code to open your gift.
+            </p>
+
+            <div class="code-display">
+
+                <span class="code-dot"></span>
+                <span class="code-dot"></span>
+                <span class="code-dot"></span>
+                <span class="code-dot"></span>
+
+            </div>
+
+            <div class="keypad">
+
+                <button class="key" data-number="1">1</button>
+                <button class="key" data-number="2">2</button>
+                <button class="key" data-number="3">3</button>
+
+                <button class="key" data-number="4">4</button>
+                <button class="key" data-number="5">5</button>
+                <button class="key" data-number="6">6</button>
+
+                <button class="key" data-number="7">7</button>
+                <button class="key" data-number="8">8</button>
+                <button class="key" data-number="9">9</button>
+
+                <button class="key clear" id="clearCode">
+                    CLEAR
+                </button>
+
+                <button class="key" data-number="0">0</button>
+
+                <button class="key clear" id="deleteCode">
+                    DELETE
+                </button>
+
+            </div>
+
+            <p class="lock-message" id="lockMessage"></p>
+
+            <button class="back-button" id="backWelcome">
+                ← Back
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MAIN GIFT SCREEN
+    ========================= -->
+
+    <section id="gift" class="screen">
+
+        <header class="gift-heading">
+
+            <div class="small-heading">
+                ✦ MERRY CHRISTMAS ✦
+            </div>
+
+            <h1>A Letter For You ♡</h1>
+
+        </header>
+
+
+        <!-- ROMANTIC LETTER -->
+
+        <article class="letter">
+
+            <div class="letter-date">
+                December 25 ♡
+            </div>
+
+            <h2>Merry Christmas, Beautiful! ♡</h2>
+
+            <p>
+                Hi, Special Someone! ♡
+            </p>
+
+            <p>
+                First of all, I just want to wish you a
+                Merry Christmas! I hope this season brings
+                you happiness, peace, and countless reasons
+                to smile.
+            </p>
+
+            <p>
+                I'm really thankful that our paths crossed.
+                Getting to know you and having conversations
+                with you has become one of the little things
+                I genuinely look forward to.
+            </p>
+
+            <p>
+                I may not have the perfect words to express
+                everything, but I want you to know that
+                I appreciate you. Your presence makes ordinary
+                moments feel a little more special.
+            </p>
+
+            <p>
+                I hope we get to create more beautiful memories,
+                share more laughter, and discover more things
+                about each other. No rush, no pressure.
+                I just want to enjoy every little step along
+                the way.
+            </p>
+
+            <p>
+                May your Christmas be as lovely as the happiness
+                you bring to the people around you. Always take
+                care of yourself, keep smiling, and never forget
+                how special you are.
+            </p>
+
+            <p>
+                Thank you for being someone worth knowing.
+                I'm looking forward to more moments with you.
+            </p>
+
+            <div class="letter-signature">
+                From someone who admires you ♡
+            </div>
+
+        </article>
+
+
+        <!-- =========================
+             PHOTO GALLERY
+        ========================= -->
+
+        <section class="gallery-section">
+
+            <h2 class="gallery-heading">
+                Our Little Memories ♡
+            </h2>
+
+            <p class="gallery-subtitle">
+                EVERY PICTURE HOLDS A LITTLE STORY
+            </p>
+
+            <div class="gallery">
+
+                <div
+                    class="photo-card"
+                    data-caption="Our First Memory ♡"
+                >
+
+                    <img
+                        src="photo1.jpg"
+                        alt="Our first memory"
+                    >
+
+                    <p>Our First Memory ♡</p>
+
+                </div>
+
+
+                <div
+                    class="photo-card"
+                    data-caption="My Favorite Person 💗"
+                >
+
+                    <img
+                        src="photos/photo2.jpg"
+                        alt="My favorite person"
+                    >
+
+                    <p>My Favorite Person 💗</p>
+
+                </div>
+
+
+                <div
+                    class="photo-card"
+                    data-caption="Beautiful Moments ✨"
+                >
+
+                    <img
+                        src="photos/photo3.jpg"
+                        alt="Beautiful moments"
+                    >
+
+                    <p>Beautiful Moments ✨</p>
+
+                </div>
+
+
+                <div
+                    class="photo-card"
+                    data-caption="Together Always 💕"
+                >
+
+                    <img
+                        src="photos/photo4.jpg"
+                        alt="Together memories"
+                    >
+
+                    <p>Together Always 💕</p>
+
+                </div>
+
+
+                <div
+                    class="photo-card"
+                    data-caption="My Happiness 🌸"
+                >
+
+                    <img
+                        src="photos/photo5.jpg"
+                        alt="Happy memories"
+                    >
+
+                    <p>My Happiness 🌸</p>
+
+                </div>
+
+
+                <div
+                    class="photo-card"
+                    data-caption="A Moment to Remember ❤️"
+                >
+
+                    <img
+                        src="photos/photo6.jpg"
+                        alt="A moment to remember"
+                    >
+
+                    <p>A Moment to Remember ❤️</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SWEET VIDEO SECTION
+        ========================= -->
+
+        <section class="video-section">
+
+            <div class="video-label">
+                ✦ A SPECIAL LITTLE SURPRISE ✦
+            </div>
+
+            <h2 class="video-heading">
+                A Little Video, A Lot of Love ♡
+            </h2>
+
+            <p class="video-description">
+                Some moments are too beautiful to be forgotten.
+                Here's a little something I made for you. 💗
+            </p>
+            
+            <div class="video-frame">
+
+                <video
+                    id="sweetVideo"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="video-cover.png"
+                >
+
+                    <source
+                        src="video.mp4"
+                        type="video/mp4"
+                    >
+
+                    Your browser does not support HTML5 video.
+
+                </video>
+
+            </div>
+
+            <div class="video-decoration">
+                ✦ ♡ ✧ ♡ ✦
+            </div>
+
+            <p class="video-message">
+                Every little moment with you is worth remembering. ♡
+            </p>
+
+            <p class="video-submessage">
+                A little video, made with a whole lot of love.
+                May we create many more beautiful memories together.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             FINAL FLOWER SURPRISE
+        ========================= -->
+
+        <section
+            class="flower-surprise"
+            id="flowerSurprise"
+            aria-live="polite"
+        >
+
+            <div class="flower-title">
+                One More Surprise For You ♡
+            </div>
+
+            <p class="flower-subtitle">
+                Before you leave, I have one last little gift
+                prepared especially for you.
+            </p>
+
+            <div class="flower-image-wrapper">
+
+                <div class="flower-glow"></div>
+
+                <span
+                    class="floating-heart"
+                    style="top: 15%; left: 12%;"
+                >
+                    ♡
+                </span>
+
+                <span
+                    class="floating-heart"
+                    style="top: 25%; right: 10%; animation-delay: 1s;"
+                >
+                    💗
+                </span>
+
+                <span
+                    class="floating-heart"
+                    style="bottom: 20%; left: 5%; animation-delay: 1.5s;"
+                >
+                    ♡
+                </span>
+
+                <span
+                    class="floating-heart"
+                    style="bottom: 15%; right: 8%; animation-delay: 0.5s;"
+                >
+                    💕
+                </span>
+
+                <img
+                    src="flower-rose-bouquet.png"
+                    alt="A special pink tulip bouquet for you"
+                    class="surprise-bouquet"
+                >
+
+            </div>
+
+            <h2 class="flower-love-message">
+                These Flowers Are For You, Beautiful! ♡
+            </h2>
+
+            <p class="flower-final-message">
+
+                Just like these flowers, I hope your days
+                are always filled with beauty, happiness,
+                and countless reasons to smile.
+
+                <br><br>
+
+                You deserve all the beautiful things
+                this world has to offer. 🌷
+
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             ENDING MESSAGE
+        ========================= -->
+
+        <div class="ending-note">
+            Here's to more beautiful memories together. ♡
+        </div>
+
+        <footer class="gift-footer">
+            MADE WITH LOVE · MERRY CHRISTMAS ♡
+            <br /> <br />
+            <span>
+                © Jerryyan2026
+            </span>
+        </footer>
+
+    </section>
+
+
+    <!-- =========================
+         PHOTO LIGHTBOX
+    ========================= -->
+
+    <div
+        class="lightbox"
+        id="lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Photo viewer"
+    >
+
+        <button
+            class="close-lightbox"
+            id="closeLightbox"
+            aria-label="Close photo viewer"
+        >
+            &times;
+        </button>
+
+        <div class="lightbox-content">
+
+            <img
+                id="lightboxImage"
+                src=""
+                alt="Enlarged memory"
+            >
+
+            <p
+                class="lightbox-caption"
+                id="lightboxCaption"
+            ></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script src="script.js"></script>
+</body>
+</html>
